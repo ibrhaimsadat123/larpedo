@@ -1,5 +1,6 @@
 import { githubRecord } from "@/lib/github";
 import { investigate, splitClaims } from "@/lib/investigate";
+import { overLimit } from "@/lib/limit";
 import { cleanMe, describeMe } from "@/lib/me";
 import { larpScore } from "@/lib/sources";
 
@@ -24,6 +25,10 @@ export async function POST(request) {
 
   if (text.length < 10 || text.length > MAX_LENGTH) {
     return Response.json({ error: `Paste between 10 and ${MAX_LENGTH} characters.` }, { status: 400 });
+  }
+
+  if (overLimit(request, "check")) {
+    return Response.json({ error: "You've used your 5 checks for today. They come back at midnight UTC." }, { status: 429 });
   }
 
   const encoder = new TextEncoder();

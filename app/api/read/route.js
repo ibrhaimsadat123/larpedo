@@ -1,4 +1,5 @@
 import { askAI } from "@/lib/hackclub";
+import { overLimit } from "@/lib/limit";
 import { readLink, ReadError } from "@/lib/readers";
 import { watch } from "@/lib/watch";
 
@@ -39,6 +40,10 @@ async function readClip({ frames = [], sound }) {
 
 export async function POST(request) {
   const body = await request.json().catch(() => ({}));
+
+  if (overLimit(request, "read")) {
+    return Response.json({ error: "You've added all the files and links you can for today. Try again after midnight UTC." }, { status: 429 });
+  }
 
   try {
     // a long clip arrives in pieces, and a quiet piece is fine
