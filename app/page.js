@@ -1,109 +1,301 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Loader from "./components/Loader";
+import Ocean from "./components/Ocean";
+import Puffer from "./components/Puffer";
+import Results, { headline } from "./components/Results";
+import Welcome from "./components/Welcome";
+import Wordmark from "./components/Wordmark";
+import { emit } from "./components/ocean-events";
+import { MAX_LENGTH, useReader } from "./components/useReader";
+import { hunt, pastHunts, saveHunts } from "../lib/hunt";
+import { loadMe, saveMe } from "../lib/me";
 
-const LABELS = {
-  backed_up: "Backed up",
-  contradicted: "Contradicted",
-  no_proof: "No proof found",
-  cant_check: "Can't be checked",
-};
+const EXAMPLES = [
+  ["Moon wall", "The Great Wall of China is visible from the Moon with the naked eye."],
+  ["Brain myth", "Humans only use 10% of their brains."],
+  ["Age trick", "I'm 16 and I have 20 years of experience running startups."],
+];
+
+const isLink = (text) => /^https?:\/\/\S+$/.test(text.trim());
 
 export default function Home() {
   const [text, setText] = useState("");
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [still, setStill] = useState(false);
+  const [past, setPast] = useState([]);
+  const [me, setMe] = useState({});
+  const [welcome, setWelcome] = useState(false);
+  const [mine, setMine] = useState(true); // does "I" in the text mean the visitor?
+  const stopRef = useRef(null);
+  const inputRef = useRef(null);
+  const headingRef = useRef(null);
+  const stageRef = useRef(null);
+
+  const reader = useReader(load, loading);
+  const known = Object.keys(me).length > 0;
+  const ready = text.trim().length >= 10 && !reader.busy;
+
+  // start with calm water if the device asks for less motion
+  useEffect(() => {
+    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setPast(pastHunts());
+    const saved = loadMe();
+    if (saved) setMe(saved);
+    else setWelcome(true);
+  }, []);
+
+  // once an answer lands, let the hit play, then dive down to it
+  useEffect(() => {
+    if (!result?.done) return;
+    const timer = setTimeout(() => {
+      headingRef.current.focus({ preventScroll: true });
+      headingRef.current
+        .closest("section")
+        .scrollIntoView({ behavior: still ? "auto" : "smooth" });
+    }, still ? 0 : 900);
+    return () => clearTimeout(timer);
+  }, [result?.done, result?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function fire(event) {
     event.preventDefault();
+    if (!ready || loading) return;
+    if (isLink(text) && !text.includes("github.com")) return reader.readLink(text.trim());
+
+    const stop = new AbortController();
+    stopRef.current = stop;
     setLoading(true);
     setError("");
     setResult(null);
+    reader.setNote("");
+    stageRef.current.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+    emit("launch");
 
+    // build the result up as each piece arrives
+    let latest = { id: Date.now(), text, claims: [], redFlags: [], score: null, done: false };
     try {
-      const response = await fetch("/api/check", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+      await hunt({ text, me: known && mine ? me : undefined }, stop.signal, (update) => {
+        if (update.type === "claims") {
+          latest = {
+            ...latest,
+            redFlags: update.redFlags,
+            claims: update.claims.map((claim) => ({ claim, verdict: "hunting" })),
+          };
+        } else if (update.type === "result") {
+          latest = {
+            ...latest,
+            claims: latest.claims.map((c, i) => (i === update.index ? update.result : c)),
+          };
+          emit("ping");
+        } else if (update.type === "done") {
+          latest = { ...latest, score: update.score, done: true };
+        }
+        setResult(latest);
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
-      setResult(data);
+      emit("hit");
+      const hunts = [latest, ...past.filter((h) => h.text !== text)].slice(0, 6);
+      setPast(hunts);
+      saveHunts(hunts);
     } catch (problem) {
-      setError(problem.message || "Something went wrong.");
+      setResult(null);
+      if (!stop.signal.aborted) setError(problem.message || "Something went wrong.");
+      emit("miss");
     } finally {
       setLoading(false);
     }
   }
 
-  return (
-    <main>
-      <h1>LARPEDO</h1>
-      <p className="tagline">Paste a bold claim. We hunt down the evidence.</p>
-
-      <form onSubmit={fire}>
-        <label htmlFor="claim">Target</label>
-        <textarea
-          id="claim"
-          rows={5}
-          maxLength={1000}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder="Paste a post, a brag or a statistic"
-        />
-        <button disabled={loading || text.trim().length < 10}>
-          {loading ? "Hunting..." : "Fire"}
-        </button>
-      </form>
-
-      {loading && <div className="sonar" role="status" aria-label="Searching" />}
-      {error && <p className="error" role="alert">{error}</p>}
-
-      {result && (
-        <section aria-live="polite">
-          <Meter score={result.score} />
-          {result.claims.map((item, index) => (
-            <Claim key={index} item={item} />
-          ))}
-          <p className="note">
-            No proof found doesn't mean someone is lying. Open the sources and judge for yourself.
-          </p>
-        </section>
-      )}
-    </main>
-  );
-}
-
-function Meter({ score }) {
-  if (score === null) {
-    return <h2>Not enough evidence for a LARP score</h2>;
+  function type(value) {
+    if (value.length > text.length && value.length % 6 === 0) emit("ping");
+    setText(value);
   }
+
+  function load(example) {
+    setText(example);
+    setMine(false); // loaded words are usually somebody else's
+    setError("");
+    emit("ping");
+    inputRef.current.focus();
+  }
+
+  function keepMe(details) {
+    setMe(details);
+    saveMe(details);
+    setMine(true);
+    setWelcome(false);
+  }
+
+  function reset() {
+    setText("");
+    setMine(true);
+    setResult(null);
+    reader.setNote("");
+    window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+    inputRef.current.focus({ preventScroll: true });
+  }
+
+  // the fish swells as you type, then shows the score
+  let puff = Math.min(text.length / 160, 0.65);
+  if (result?.done) puff = result.score === null ? 0.4 : result.score / 100;
+
   return (
-    <div>
-      <h2>LARP level: {score}%</h2>
-      <div className="meter">
-        <div style={{ width: `${score}%` }} />
-      </div>
-    </div>
+    <>
+      <Ocean still={still} />
+      <button type="button" className="calm" aria-pressed={still} onClick={() => setStill(!still)}>
+        Calm water
+      </button>
+      <button type="button" className="calm who" disabled={loading} onClick={() => setWelcome(true)}>
+        {me.name || (known ? "Your details" : "Guest")}
+      </button>
+      {welcome && (
+        <Welcome
+          me={me}
+          onSave={keepMe}
+          onClose={() => {
+            saveMe(me); // remember the choice, so the screen doesn't come back
+            setWelcome(false);
+          }}
+        />
+      )}
+
+      <main className={still ? "still" : ""}>
+        <div className="hero">
+          <header>
+            <Wordmark />
+            <p className="tagline">Paste a bold claim.<br />We hunt down the evidence.</p>
+          </header>
+
+          <div ref={stageRef} className={loading ? "stage hunting" : "stage"}>
+            <div className="sonar" aria-hidden="true" />
+            <Puffer id="target" puff={puff} unsure={result?.done && result.score === null} />
+            <p className="status" role="status">
+              {loading && <Hunting result={result} />}
+              {result?.done && headline(result.score)}
+            </p>
+          </div>
+
+          <form onSubmit={fire}>
+            <label htmlFor="claim">Your target</label>
+            <textarea
+              id="claim"
+              ref={inputRef}
+              rows={4}
+              maxLength={MAX_LENGTH}
+              value={text}
+              onChange={(event) => type(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) fire(event);
+              }}
+              onPaste={(event) => {
+                // a link on its own gets opened straight away
+                const pasted = event.clipboardData.getData("text");
+                if (text.trim() || !isLink(pasted) || pasted.includes("github.com")) return;
+                event.preventDefault();
+                setText(pasted.trim());
+                reader.readLink(pasted.trim());
+              }}
+              placeholder="Paste a post, a brag, a statistic or a link"
+              aria-describedby="hint"
+            />
+            <p id="hint" className="hint">
+              <span>{ready ? "Locked on. Ctrl or ⌘ + Enter fires too." : "At least 10 characters to lock on."}</span>
+              <span>{text.length}/{MAX_LENGTH}</span>
+            </p>
+
+            {known && (
+              <label className="mine">
+                <input
+                  type="checkbox"
+                  checked={mine}
+                  disabled={loading}
+                  onChange={(event) => setMine(event.target.checked)}
+                />
+                "I" in this text means me{me.name && ` (${me.name})`}
+              </label>
+            )}
+
+            <button className={ready ? "fire armed" : "fire"} disabled={loading || !ready}>
+              {loading ? "Hunting..." : "Fire"}
+            </button>
+            {loading && (
+              <button type="button" className="stop" onClick={() => stopRef.current.abort()}>
+                Stop
+              </button>
+            )}
+
+            {error && (
+              <p className="error" role="alert">
+                <strong>Missed.</strong> {error}
+              </p>
+            )}
+
+            <Loader reader={reader} disabled={loading} />
+
+            <div className="examples">
+              <span>Practice targets:</span>
+              {EXAMPLES.map(([name, claim]) => (
+                <button type="button" key={name} disabled={loading || reader.busy} onClick={() => load(claim)}>
+                  {name}
+                </button>
+              ))}
+            </div>
+
+            {past.length > 0 && (
+              <div className="examples past">
+                <span>Past hunts:</span>
+                {past.map((old) => (
+                  <button
+                    type="button"
+                    key={old.id}
+                    disabled={loading || reader.busy}
+                    onClick={() => {
+                      setText(old.text);
+                      setError("");
+                      setResult(old);
+                    }}
+                  >
+                    {old.score === null ? "?" : `${old.score}%`} · {old.text.slice(0, 32)}
+                    {old.text.length > 32 && "…"}
+                  </button>
+                ))}
+                <button type="button" onClick={() => (setPast([]), saveHunts([]))}>
+                  Clear
+                </button>
+              </div>
+            )}
+          </form>
+        </div>
+
+        {result && <Results result={result} headingRef={headingRef} onReset={reset} />}
+      </main>
+    </>
   );
 }
 
-function Claim({ item }) {
+// Shows how long the search has really been running.
+function Hunting({ result }) {
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSeconds((s) => s + 1);
+      emit("ping");
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const total = result?.claims.length || 0;
+  const finished = total - (result?.claims.filter((c) => c.verdict === "hunting").length || 0);
+
   return (
-    <article className={item.verdict}>
-      <strong>{LABELS[item.verdict]}</strong>
-      <h3>{item.claim}</h3>
-      <p>{item.reason}</p>
-      <ul>
-        {item.sources.map((source) => (
-          <li key={source.url}>
-            <a href={source.url} target="_blank" rel="noopener noreferrer">
-              {source.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </article>
+    <>
+      {total === 0
+        ? "Splitting it into claims"
+        : `Searching and checking quotes: ${finished} of ${total} claims done`}
+      <span aria-hidden="true"> · {seconds}s</span>
+    </>
   );
 }
