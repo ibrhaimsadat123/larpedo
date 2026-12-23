@@ -164,6 +164,13 @@ export default function Results({ result, headingRef, onReset }) {
 
       {done && (
         <>
+          {score !== null && (
+            <p className="note">
+              How the score works: it only counts claims that could be settled. Contradicted counts fully,
+              misleading counts half, backed up counts zero.
+              {redFlags.length > 0 && " Each contradiction inside the text counts like a contradicted claim."}
+            </p>
+          )}
           <p className="note">
             No proof found or self-reported doesn't mean someone is lying. AI rated these sources and can be
             wrong, so open them and judge for yourself.

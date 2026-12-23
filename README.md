@@ -1,6 +1,6 @@
 # Larpedo — The Internet's LARP Detector
-![alt text](image-1.png)
-![alt text](image.png)
+![Larpedo checking a claim](public/screenshot.png)
+![Larpedo checking a claim](public/larpedo.png)
 
 ## What is Larpedo, and why did I make it?
 

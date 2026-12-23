@@ -172,6 +172,7 @@ export default function Home() {
     setText("");
     setMine(true);
     setResult(null);
+    setError("");
     reader.setNote("");
     window.history.replaceState(null, "", window.location.pathname); // leave the report link
     window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
@@ -298,6 +299,7 @@ export default function Home() {
                     onClick={() => {
                       setText(old.text);
                       setError("");
+                      reader.setNote("");
                       setResult(old);
                     }}
                   >
