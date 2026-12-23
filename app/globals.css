@@ -391,7 +391,8 @@ h2:focus {
   animation: surface 0.7s calc(var(--i, 0) * 0.12s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
-.backed_up {
+.backed_up,
+.confirmed {
   --ink: #00664d;
 }
 

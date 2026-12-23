@@ -3,6 +3,7 @@ import Puffer from "./Puffer";
 
 const VERDICTS = {
   backed_up: { label: "Backed up", icon: "M5 13l5 5 9-11" },
+  confirmed: { label: "Confirmed by those involved", icon: "M5 13l5 5 9-11" },
   contradicted: { label: "Contradicted", icon: "M6 6l12 12M18 6L6 18" },
   no_proof: { label: "No proof found", icon: "M8 9a4 4 0 1 1 5 4q-1 .5-1 3M12 20v.5" },
   self_reported: { label: "Self-reported only", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M5 20q7-9 14 0" },
@@ -15,7 +16,7 @@ const VERDICTS = {
 };
 
 const STANCES = { supports: "supports it", contradicts: "contradicts it", partly: "partly supports it" };
-const TYPES = { independent: "independent", self: "their own word", echo: "repeats others" };
+const TYPES = { independent: "independent", witness: "was involved", self: "their own word", echo: "repeats others" };
 
 export function headline(score) {
   return score === null ? "Not enough evidence for a LARP score" : `LARP level: ${score}%`;
@@ -30,6 +31,7 @@ function mood(score) {
 }
 
 function strengthOf({ verdict, strength }) {
+  if (verdict === "confirmed") return "No outside check. Open it to see the account is really theirs";
   if (!strength || verdict === "disputed") return "";
   if (strength === 1) return "1 independent site, so treat it as a lead";
   return `${strength} independent sites agree`;
