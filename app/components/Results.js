@@ -16,7 +16,7 @@ const VERDICTS = {
 };
 
 const STANCES = { supports: "supports it", contradicts: "contradicts it", partly: "partly supports it" };
-const TYPES = { independent: "independent", witness: "was involved", self: "their own word", echo: "repeats others" };
+const TYPES = { independent: "independent", witness: "was involved", self: "their own word", echo: "repeats others", post: "social post" };
 
 export function headline(score) {
   return score === null ? "Not enough evidence for a LARP score" : `LARP level: ${score}%`;
