@@ -110,12 +110,12 @@ export default function Results({ result, headingRef, onReset }) {
   const { score, claims, redFlags, done } = result;
   const [copied, setCopied] = useState("");
 
-  async function copy() {
+  async function copy(what, words) {
     try {
-      await navigator.clipboard.writeText(report(result));
-      setCopied("Copied");
+      await navigator.clipboard.writeText(words);
+      setCopied(what);
     } catch {
-      setCopied("Your browser blocked copying");
+      setCopied("blocked");
     }
     setTimeout(() => setCopied(""), 2500);
   }
@@ -143,6 +143,10 @@ export default function Results({ result, headingRef, onReset }) {
         </p>
       )}
 
+      {result.shared && (
+        <p className="note">Shared report, checked on {result.checkedOn}. Things may have changed since.</p>
+      )}
+
       {redFlags.length > 0 && (
         <article className="slate contradicted">
           <p className="stamp">The text contradicts itself</p>
@@ -168,9 +172,19 @@ export default function Results({ result, headingRef, onReset }) {
             <button type="button" className="ghost" onClick={onReset}>
               Hunt another claim
             </button>
-            <button type="button" className="ghost" onClick={copy}>
-              {copied || "Copy report"}
+            <button type="button" className="ghost" onClick={() => copy("report", report(result))}>
+              {copied === "report" ? "Copied" : "Copy report"}
             </button>
+            {result.sealed && (
+              <button
+                type="button"
+                className="ghost"
+                onClick={() => copy("link", `${window.location.origin}/#report=${result.sealed}`)}
+              >
+                {copied === "link" ? "Link copied" : "Copy link"}
+              </button>
+            )}
+            {copied === "blocked" && <p className="note">Your browser blocked copying.</p>}
           </div>
         </>
       )}

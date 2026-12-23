@@ -11,6 +11,7 @@ import { emit } from "./components/ocean-events";
 import { MAX_LENGTH, useReader } from "./components/useReader";
 import { hunt, pastHunts, saveHunts } from "../lib/hunt";
 import { loadMe, saveMe } from "../lib/me";
+import { takeShared } from "../lib/shared";
 import { EXAMPLES } from "./examples";
 import SAVED from "./examples.json";
 
@@ -42,6 +43,39 @@ export default function Home() {
     const saved = loadMe();
     if (saved) setMe(saved);
     else setWelcome(true);
+  }, []);
+
+  // installed on a phone, Larpedo can receive screenshots and links from other apps
+  useEffect(() => {
+    navigator.serviceWorker?.register("/sw.js").catch(() => {});
+    if (!new URLSearchParams(window.location.search).has("shared")) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    takeShared().then(({ file, text }) => {
+      setWelcome(false);
+      if (file) return reader.readFile(file);
+      // apps often send a title and a link together
+      const link = text.match(/https?:\/\/\S+/)?.[0];
+      if (link && !link.includes("github.com")) return reader.readLink(link);
+      if (text) load(text.slice(0, MAX_LENGTH));
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // somebody opened a report link
+  useEffect(() => {
+    const sealed = window.location.hash.match(/^#report=(.+)$/)?.[1];
+    if (!sealed) return;
+    fetch("/api/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sealed }),
+    })
+      .then(async (response) => {
+        const report = await response.json();
+        if (!response.ok) throw new Error(report.error);
+        setWelcome(false);
+        setResult({ ...report, sealed, id: sealed, done: true, shared: true });
+      })
+      .catch((problem) => setError(problem.message));
   }, []);
 
   // once an answer lands, let the hit play, then dive down to it
@@ -87,7 +121,7 @@ export default function Home() {
           };
           emit("ping");
         } else if (update.type === "done") {
-          latest = { ...latest, score: update.score, done: true };
+          latest = { ...latest, score: update.score, sealed: update.sealed, done: true };
         }
         setResult(latest);
       });
@@ -139,6 +173,7 @@ export default function Home() {
     setMine(true);
     setResult(null);
     reader.setNote("");
+    window.history.replaceState(null, "", window.location.pathname); // leave the report link
     window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     inputRef.current.focus({ preventScroll: true });
   }
@@ -207,7 +242,10 @@ export default function Home() {
               aria-describedby="hint"
             />
             <p id="hint" className="hint">
-              <span>{ready ? "Locked on. Ctrl or ⌘ + Enter fires too." : "At least 10 characters to lock on."}</span>
+              <span>
+                {ready ? "Locked on." : "At least 10 characters to lock on."}
+                {ready && <span className="keys"> Ctrl or ⌘ + Enter fires too.</span>}
+              </span>
               <span>{text.length}/{MAX_LENGTH}</span>
             </p>
 

@@ -595,6 +595,29 @@ body:has(.still)::before {
   }
 }
 
+@media (max-width: 760px) {
+  .hero .puffer,
+  .hero .sonar {
+    width: min(100%, 170px);
+  }
+
+  .stage .status:empty {
+    min-height: 0;
+  }
+
+  .strength {
+    display: block;
+    margin: 8px 0 0;
+  }
+}
+
+/* no keyboard shortcuts on a touchscreen */
+@media (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+}
+
 /* ---------- load a post ---------- */
 .loader {
   display: flex;

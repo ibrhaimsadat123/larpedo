@@ -1,6 +1,7 @@
 import { githubRecord } from "@/lib/github";
 import { investigate, splitClaims } from "@/lib/investigate";
 import { overLimit } from "@/lib/limit";
+import { seal } from "@/lib/report";
 import { cleanMe, describeMe } from "@/lib/me";
 import { larpScore } from "@/lib/sources";
 
@@ -57,7 +58,10 @@ export async function POST(request) {
             return result;
           })
         );
-        send({ type: "done", score: larpScore(results, redFlags) });
+        const score = larpScore(results, redFlags);
+        // a report with a failed claim isn't worth sharing
+        const sealed = results.some((r) => r.verdict === "failed") ? "" : seal({ claims: results, redFlags, score });
+        send({ type: "done", score, sealed });
       } catch (error) {
         console.error(error);
         send({ type: "error", error: explain(error) });
