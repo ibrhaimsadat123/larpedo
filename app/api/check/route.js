@@ -1,5 +1,5 @@
 import { githubRecord } from "@/lib/github";
-import { investigate, splitClaims } from "@/lib/investigate";
+import { investigate, search, splitClaims } from "@/lib/investigate";
 import { overLimit } from "@/lib/limit";
 import { seal } from "@/lib/report";
 import { cleanMe, describeMe } from "@/lib/me";
@@ -48,9 +48,21 @@ export async function POST(request) {
         }
         send({ type: "claims", claims: claims.map((c) => c.claim), redFlags });
 
+        // search for every claim first, so claims about one subject can share the pages
+        const searches = claims.map((item) => search(item));
+        searches.forEach((s) => s.catch(() => {})); // each failure is reported below
+        const found = await Promise.allSettled(searches);
+        const sisters = (item, index) =>
+          claims.flatMap((other, i) =>
+            i !== index && item.subject && other.subject === item.subject ? found[i].value || [] : []
+          );
+
         const results = await Promise.all(
           claims.map(async (item, index) => {
-            const result = await investigate(item, record, writer).catch((error) => {
+            const judged = searches[index].then((own) =>
+              investigate(item, record, writer, own, sisters(item, index))
+            );
+            const result = await judged.catch((error) => {
               console.error(error);
               return { claim: item.claim, verdict: "failed", reason: explain(error), sources: [], posts: [] };
             });
