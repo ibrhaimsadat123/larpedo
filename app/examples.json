@@ -1,0 +1,290 @@
+{
+  "checkedOn": "2026-12-23",
+  "results": {
+    "The Great Wall of China is visible from the Moon with the naked eye.": {
+      "claims": [
+        {
+          "claim": "The Great Wall of China is visible from the Moon with the naked eye.",
+          "verdict": "contradicted",
+          "strength": 4,
+          "reason": "Multiple independent sources, including NASA, Scientific American and Snopes, state the Great Wall is not visible from the Moon to the naked eye. Apollo 12 astronaut Alan Bean reported no man-made object is visible from the Moon, and Snopes rates the claim False.",
+          "proofNeeded": "",
+          "sources": [
+            {
+              "title": "Can you really see the Great Wall of China from space? | BBC Sky at Night Magazine",
+              "url": "https://www.skyatnightmagazine.com/space-science/can-you-see-great-wall-china-from-space",
+              "site": "skyatnightmagazine.com",
+              "date": "2026-12-07",
+              "stance": "contradicts",
+              "quote": "The truth is that the Great Wall of China cannot be seen from space.",
+              "type": "independent"
+            },
+            {
+              "title": "No, You Can’t See the Great Wall of China from Space | Scientific American",
+              "url": "https://www.scientificamerican.com/article/no-you-cant-see-the-great-wall-of-china-from-space/",
+              "site": "scientificamerican.com",
+              "date": "2024-08-09",
+              "stance": "contradicts",
+              "quote": "At that distance, the Great Wall would appear as a line one ten-thousandth of an arcminute thick.",
+              "type": "independent"
+            },
+            {
+              "title": "Great Wall - NASA",
+              "url": "https://www.nasa.gov/image-article/great-wall/",
+              "site": "nasa.gov",
+              "date": "2009-04-02",
+              "stance": "contradicts",
+              "quote": "Despite myths to the contrary, the wall isn't visible from the moon",
+              "type": "independent"
+            },
+            {
+              "title": "Is China's Great Wall Visible from Space? | Scientific American",
+              "url": "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+              "site": "scientificamerican.com",
+              "date": "2008-02-21",
+              "stance": "contradicts",
+              "quote": "Both are false, say astronauts and remote-sensing specialists.",
+              "type": "independent"
+            },
+            {
+              "title": "Is the Great Wall of China Visible from the Moon? | Snopes.com",
+              "url": "https://www.snopes.com/fact-check/great-wall-from-moon/",
+              "site": "snopes.com",
+              "date": "2001-11-11",
+              "stance": "contradicts",
+              "quote": "An object that can barely be seen from a height of 180 miles up is obviously not going to be visible from the moon",
+              "type": "independent"
+            },
+            {
+              "title": "Feature",
+              "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+              "site": "nasa.gov",
+              "date": "",
+              "stance": "contradicts",
+              "quote": "It certainly isn't visible from the Moon.",
+              "type": "independent"
+            }
+          ],
+          "posts": [
+            {
+              "title": "You've heard it your whole life: the Great Wall of China is the only man-made thing visible from space. It's wrong. | BSKILLER",
+              "url": "https://www.linkedin.com/posts/bs-killer_youve-heard-it-your-whole-life-the-great-activity-7493189904638562305-pXTk",
+              "site": "linkedin.com",
+              "date": "2026-08-12",
+              "stance": "contradicts",
+              "quote": "From the Moon, Apollo astronaut Alan Bean said no man-made object is visible at all.",
+              "type": "self"
+            },
+            {
+              "title": "Sorry, but astronauts cannot see the Great Wall of China",
+              "url": "https://fightingassumptions.substack.com/p/sorry-but-astronauts-cannot-see-the",
+              "site": "fightingassumptions.substack.com",
+              "date": "2026-02-26",
+              "stance": "contradicts",
+              "quote": "why the Great Wall is invisible from space to the naked eye",
+              "type": "self"
+            },
+            {
+              "title": "Medium",
+              "url": "https://medium.com/frame-of-reference/do-you-believe-in-these-common-myths-about-the-great-wall-of-china-ddd6e1f22c5",
+              "site": "medium.com",
+              "date": "2023-07-28",
+              "stance": "contradicts",
+              "quote": "Myth #1: We can see the Great Wall from the moon",
+              "type": "self"
+            },
+            {
+              "title": "The Great Wall of China is the only man-made structure visible from space",
+              "url": "https://mythsexplained.substack.com/p/the-great-wall-of-china-is-the-only",
+              "site": "mythsexplained.substack.com",
+              "date": "2023-02-06",
+              "stance": "contradicts",
+              "quote": "the wall is not visible to the naked eye from space, even in low-earth orbit, according to NASA.",
+              "type": "self"
+            },
+            {
+              "title": "\"Actually, we cannot see the Great Wall from space. However, when we are above the African continent on a clear day, we can see the Sahara and Kilimanjaro through the porthole.\"",
+              "url": "https://www.linkedin.com/feed/update/urn:li:activity:6973579228067885056",
+              "site": "linkedin.com",
+              "date": "2022-09-08",
+              "stance": "contradicts",
+              "quote": "Actually, we cannot see the Great Wall from space.",
+              "type": "self"
+            },
+            {
+              "title": "Can you see the Great Wall of China from the moon or outer space?",
+              "url": "https://www.linkedin.com/pulse/can-you-see-great-wall-china-from-moon-outer-space-prasanth-chitteth",
+              "site": "linkedin.com",
+              "date": "2015-06-01",
+              "stance": "contradicts",
+              "quote": "NASA says, \"The Great Wall can barely be seen from the Shuttle, so it would not be possible to see it from the Moon with the naked eye.\"",
+              "type": "self"
+            }
+          ]
+        }
+      ],
+      "redFlags": [],
+      "score": 100
+    },
+    "Humans only use 10% of their brains.": {
+      "claims": [
+        {
+          "claim": "Humans only use 10% of their brains.",
+          "verdict": "contradicted",
+          "strength": 8,
+          "reason": "Every source that addresses the claim calls it a myth: brain imaging such as fMRI and PET shows nearly all of the brain active over a day and during sleep, and damage to almost any region has measurable effects. Sources from Harvard Health, MIT, Johns Hopkins, Scientific American and the University of Basel all state this directly.",
+          "proofNeeded": "",
+          "sources": [
+            {
+              "title": "How Much of Our Brain Do We Actually Use? | The Well by Northwell",
+              "url": "https://thewell.northwell.edu/brain-nerve-health/how-much-of-our-brain-do-we-use",
+              "site": "thewell.northwell.edu",
+              "date": "2026-06-09",
+              "stance": "contradicts",
+              "quote": "It’s also completely false.",
+              "type": "independent"
+            },
+            {
+              "title": "Do we only use 10 percent of our brain? - MIT McGovern Institute",
+              "url": "https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/",
+              "site": "mcgovern.mit.edu",
+              "date": "2024-01-26",
+              "stance": "contradicts",
+              "quote": "But the idea that we use 10 percent of our brain is 100 percent a myth.",
+              "type": "independent"
+            },
+            {
+              "title": "You don't say? Brain space - Harvard Health",
+              "url": "https://www.harvardhealth.org/mind-and-mood/you-dont-say-brain-space",
+              "site": "harvardhealth.org",
+              "date": "2021-10-01",
+              "stance": "contradicts",
+              "quote": "But there is no part of the brain that is known to be unused or completely unnecessary.",
+              "type": "independent"
+            },
+            {
+              "title": "The mythical brain | Nature Neuroscience",
+              "url": "https://www.nature.com/articles/nn.3802",
+              "site": "nature.com",
+              "date": "2014-08-26",
+              "stance": "contradicts",
+              "quote": "has been decried as having no scientific basis for nearly a century",
+              "type": "independent"
+            },
+            {
+              "title": "Busting a brain myth: We really do use 100 percent of our brains | Hub",
+              "url": "https://hub.jhu.edu/2014/07/24/busting-a-brain-myth/",
+              "site": "hub.jhu.edu",
+              "date": "2014-07-24",
+              "stance": "contradicts",
+              "quote": "It turns out that we are all already giving it everything we've got",
+              "type": "independent"
+            },
+            {
+              "title": "Do People Only Use 10 Percent of Their Brains? | Scientific American",
+              "url": "https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/",
+              "site": "scientificamerican.com",
+              "date": "2008-02-07",
+              "stance": "contradicts",
+              "quote": "the \"10 percent myth\" is so wrong it is almost laughable",
+              "type": "independent"
+            },
+            {
+              "title": "Fact check: How much of our brain do we actually use? | University of Basel",
+              "url": "https://www.unibas.ch/en/News-Events/Uni-Nova/Uni-Nova-148/Uni-Nova-148-Fact-check-do-we-only-use-10-percent-of-our-brain-neuroscience.html",
+              "site": "unibas.ch",
+              "date": "",
+              "stance": "contradicts",
+              "quote": "The claim that people use only 10 percent of their brain has been scientifically disproven.",
+              "type": "independent"
+            },
+            {
+              "title": "Do We Use Only 10% of Our Brain?",
+              "url": "https://faculty.washington.edu/chudler/pdf/tenper.pdf",
+              "site": "faculty.washington.edu",
+              "date": "",
+              "stance": "contradicts",
+              "quote": "There is no scientific evidence to suggest that we use only 10% of our brains.",
+              "type": "independent"
+            },
+            {
+              "title": "Brain myths | Nature Neuroscience",
+              "url": "https://www.nature.com/articles/nn0203-99",
+              "site": "nature.com",
+              "date": "",
+              "stance": "contradicts",
+              "quote": "this stubborn myth",
+              "type": "independent"
+            }
+          ],
+          "posts": [
+            {
+              "title": "\"We only use 10% of our brains.\" It is one of the most persistent ideas in popular culture, and it is not true. | International Society for Neuroregulation and Research",
+              "url": "https://www.linkedin.com/posts/international-society-for-neuroregulation-and-research_neuroscience-brainhealth-neuromyths-activity-7513962650805039105-bsH1",
+              "site": "linkedin.com",
+              "date": "2026-10-08",
+              "stance": "contradicts",
+              "quote": "and it is not true.",
+              "type": "self"
+            },
+            {
+              "title": "5 Brain myths that need to go away",
+              "url": "https://www.linkedin.com/pulse/5-brain-myths-need-go-away-julie-fratantoni-phd-zrzdc",
+              "site": "linkedin.com",
+              "date": "2024-02-02",
+              "stance": "contradicts",
+              "quote": "I can confidently tell you that we use more than 10% of our brain.",
+              "type": "self"
+            },
+            {
+              "title": "Neurologists Debunk 11 Brain Myths | Debunked | Science Insider",
+              "url": "https://www.youtube.com/watch?v=eDQquPtqMZs",
+              "site": "youtube.com",
+              "date": "2022-06-05",
+              "stance": "contradicts",
+              "quote": "\"We only use 10% of our brains.\" So, this is not true.",
+              "type": "self"
+            },
+            {
+              "title": "What percentage of your brain do you use? - Richard E. Cytowic",
+              "url": "https://www.youtube.com/watch?v=5NubJ2ThK_U",
+              "site": "youtube.com",
+              "date": "",
+              "stance": "contradicts",
+              "quote": "An enduring myth says we use only 10% of our brain",
+              "type": "self"
+            },
+            {
+              "title": "Do We Really Use Only 10% of Our Brain? | Edward Chang, M.D.",
+              "url": "https://www.youtube.com/watch?v=e6wWw2B3Dz0",
+              "site": "youtube.com",
+              "date": "",
+              "stance": "contradicts",
+              "quote": "It sounds like malarkey to me",
+              "type": "self"
+            }
+          ]
+        }
+      ],
+      "redFlags": [],
+      "score": 100
+    },
+    "I'm 16 and I have 20 years of experience running startups.": {
+      "claims": [
+        {
+          "claim": "The writer has 20 years of experience running startups.",
+          "verdict": "needs_name",
+          "strength": 0,
+          "reason": "The text never says who or what this is about, so there is nothing to look up.",
+          "proofNeeded": "Add the name of the person, company or app. If it's you, add your details with the button at the top.",
+          "sources": [],
+          "posts": []
+        }
+      ],
+      "redFlags": [
+        "The text gives an age that is far too young to match 20 years of experience running startups."
+      ],
+      "score": 100
+    }
+  }
+}

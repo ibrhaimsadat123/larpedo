@@ -137,6 +137,12 @@ export default function Results({ result, headingRef, onReset }) {
         </div>
       )}
 
+      {result.savedOn && (
+        <p className="note">
+          Saved example, checked on {result.savedOn}. It used no AI budget. Press Fire to check it again now.
+        </p>
+      )}
+
       {redFlags.length > 0 && (
         <article className="slate contradicted">
           <p className="stamp">The text contradicts itself</p>

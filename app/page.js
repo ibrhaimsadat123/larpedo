@@ -11,12 +11,8 @@ import { emit } from "./components/ocean-events";
 import { MAX_LENGTH, useReader } from "./components/useReader";
 import { hunt, pastHunts, saveHunts } from "../lib/hunt";
 import { loadMe, saveMe } from "../lib/me";
-
-const EXAMPLES = [
-  ["Moon wall", "The Great Wall of China is visible from the Moon with the naked eye."],
-  ["Brain myth", "Humans only use 10% of their brains."],
-  ["Age trick", "I'm 16 and I have 20 years of experience running startups."],
-];
+import { EXAMPLES } from "./examples";
+import SAVED from "./examples.json";
 
 const isLink = (text) => /^https?:\/\/\S+$/.test(text.trim());
 
@@ -119,6 +115,16 @@ export default function Home() {
     setError("");
     emit("ping");
     inputRef.current.focus();
+  }
+
+  // a practice target with a saved answer shows it at once, with no AI budget used
+  function tryExample(claim) {
+    load(claim);
+    const saved = SAVED.results[claim];
+    if (!saved) return;
+    reader.setNote("");
+    setResult({ ...saved, id: claim, text: claim, done: true, savedOn: SAVED.checkedOn });
+    emit("hit");
   }
 
   function keepMe(details) {
@@ -237,7 +243,7 @@ export default function Home() {
             <div className="examples">
               <span>Practice targets:</span>
               {EXAMPLES.map(([name, claim]) => (
-                <button type="button" key={name} disabled={loading || reader.busy} onClick={() => load(claim)}>
+                <button type="button" key={name} disabled={loading || reader.busy} onClick={() => tryExample(claim)}>
                   {name}
                 </button>
               ))}
