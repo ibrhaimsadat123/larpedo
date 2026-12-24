@@ -883,3 +883,33 @@ body:has(.still)::before {
     padding: 20px;
   }
 }
+
+.unslop {
+  margin-top: 0.75rem;
+}
+
+.unslopped {
+  margin-top: 1rem;
+}
+
+.unslopped .plain {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.unslopped .actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.unslop {
+  display: block;
+  width: 100%;
+}
+
+.unslopped .ghost {
+  padding: 8px 20px;
+  color: #06232c;
+  border-color: #334f59;
+}

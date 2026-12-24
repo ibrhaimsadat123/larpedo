@@ -5,6 +5,7 @@ import Loader from "./components/Loader";
 import Ocean from "./components/Ocean";
 import Puffer from "./components/Puffer";
 import Results, { headline } from "./components/Results";
+import Unslopped from "./components/Unslopped";
 import Welcome from "./components/Welcome";
 import Wordmark from "./components/Wordmark";
 import { emit } from "./components/ocean-events";
@@ -27,6 +28,8 @@ export default function Home() {
   const [me, setMe] = useState({});
   const [welcome, setWelcome] = useState(false);
   const [mine, setMine] = useState(true); // does "I" in the text mean the visitor?
+  const [slop, setSlop] = useState(null);
+  const [slopping, setSlopping] = useState(false);
   const stopRef = useRef(null);
   const inputRef = useRef(null);
   const headingRef = useRef(null);
@@ -138,6 +141,28 @@ export default function Home() {
     }
   }
 
+  async function unslop() {
+    setSlopping(true);
+    setError("");
+    setSlop(null);
+    try {
+      const response = await fetch("/api/unslop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "I couldn't unslop that. Try again.");
+      setSlop({ ...data, text });
+      emit("hit");
+    } catch (problem) {
+      setError(problem.message);
+      emit("miss");
+    } finally {
+      setSlopping(false);
+    }
+  }
+
   function type(value) {
     if (value.length > text.length && value.length % 6 === 0) emit("ping");
     setText(value);
@@ -172,6 +197,7 @@ export default function Home() {
     setText("");
     setMine(true);
     setResult(null);
+    setSlop(null);
     setError("");
     reader.setNote("");
     window.history.replaceState(null, "", window.location.pathname); // leave the report link
@@ -271,11 +297,22 @@ export default function Home() {
               </button>
             )}
 
+            <button
+              type="button"
+              className="ghost unslop"
+              disabled={loading || slopping || !ready || isLink(text)}
+              onClick={unslop}
+            >
+              {slopping ? "Unslopping..." : "Unslop: say it plainly"}
+            </button>
+
             {error && (
               <p className="error" role="alert">
                 <strong>Missed.</strong> {error}
               </p>
             )}
+
+            {slop && <Unslopped key={slop.plain} slop={slop} onClose={() => setSlop(null)} />}
 
             <Loader reader={reader} disabled={loading} />
 
