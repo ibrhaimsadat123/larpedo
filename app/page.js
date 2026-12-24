@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Larped from "./components/Larped";
 import Loader from "./components/Loader";
 import Ocean from "./components/Ocean";
 import Puffer from "./components/Puffer";
 import Results, { headline } from "./components/Results";
-import { Bottle, Torpedo } from "./components/SeaButtons";
+import { Bottle, Torpedo, Whale } from "./components/SeaButtons";
 import Unslopped from "./components/Unslopped";
 import Welcome from "./components/Welcome";
 import Wordmark from "./components/Wordmark";
@@ -31,6 +32,8 @@ export default function Home() {
   const [mine, setMine] = useState(true); // does "I" in the text mean the visitor?
   const [slop, setSlop] = useState(null);
   const [slopping, setSlopping] = useState(false);
+  const [larp, setLarp] = useState("");
+  const [larping, setLarping] = useState(false);
   const stopRef = useRef(null);
   const inputRef = useRef(null);
   const headingRef = useRef(null);
@@ -164,6 +167,28 @@ export default function Home() {
     }
   }
 
+  async function larpIt() {
+    setLarping(true);
+    setError("");
+    setLarp("");
+    try {
+      const response = await fetch("/api/larp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "I couldn't larp that. Try again.");
+      setLarp(data.post);
+      emit("hit");
+    } catch (problem) {
+      setError(problem.message);
+      emit("miss");
+    } finally {
+      setLarping(false);
+    }
+  }
+
   function type(value) {
     if (value.length > text.length && value.length % 6 === 0) emit("ping");
     setText(value);
@@ -199,6 +224,7 @@ export default function Home() {
     setMine(true);
     setResult(null);
     setSlop(null);
+    setLarp("");
     setError("");
     reader.setNote("");
     window.history.replaceState(null, "", window.location.pathname); // leave the report link
@@ -302,6 +328,13 @@ export default function Home() {
               {slopping ? "Unslopping..." : "Unslop: say it plainly"}
             </Bottle>
 
+            <Whale
+              disabled={loading || larping || reader.busy || text.trim().length < 3 || text.trim().length > 500 || isLink(text)}
+              onClick={larpIt}
+            >
+              {larping ? "Puffing up..." : "LinkedIn Language"}
+            </Whale>
+
             {error && (
               <p className="error" role="alert">
                 <strong>Missed.</strong> {error}
@@ -309,6 +342,8 @@ export default function Home() {
             )}
 
             {slop && <Unslopped key={slop.plain} slop={slop} onClose={() => setSlop(null)} />}
+
+            {larp && <Larped key={larp} post={larp} onClose={() => setLarp("")} />}
 
             <Loader reader={reader} disabled={loading} />
 

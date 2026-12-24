@@ -1025,3 +1025,16 @@ body:has(.still)::before {
   border-radius: 40% 8px 8px 40% / 50% 8px 8px 50%;
   padding-left: 40px;
 }
+
+.whale { margin-top: 0.25rem; }
+.whale .body { fill: #2b6ea6; stroke: #9fd0f2; stroke-width: 3; stroke-linejoin: round; }
+.whale .spout { fill: none; stroke: #9fd0f2; stroke-width: 4; stroke-linecap: round; }
+.whale .belly { fill: none; stroke: #9fd0f2; stroke-width: 3; stroke-linecap: round; opacity: 0.6; }
+.whale .eye { fill: #fff; }
+.whale text { fill: #fff; font-size: 22px; }
+.whale:enabled:hover { translate: 0 -3px; }
+.whale:enabled:hover .spout { animation: spout 0.6s ease-in-out infinite alternate; }
+
+@keyframes spout {
+  to { translate: 0 -6px; }
+}

@@ -1,4 +1,4 @@
-// The two main buttons, drawn as things you'd find at sea. The words sit inside the drawing.
+// The main buttons, drawn as things you'd find at sea. The words sit inside the drawing.
 
 export function Torpedo({ children, armed, ...props }) {
   return (
@@ -35,6 +35,22 @@ export function Bottle({ children, ...props }) {
           <path className="shine" d="M34 14 H220" />
         </g>
         <text x="146" y="46">{children}</text>
+      </svg>
+    </button>
+  );
+}
+
+export function Whale({ children, ...props }) {
+  return (
+    <button type="button" className="sea whale" {...props} aria-label={children}>
+      <svg viewBox="0 0 360 110">
+        <g aria-hidden="true">
+          <path className="spout" d="M88 30 Q86 8 64 10 M88 30 Q92 2 112 6 M88 30 V12" />
+          <path className="body" d="M14 70 Q14 34 96 32 H214 Q262 34 292 62 Q306 66 318 52 Q316 30 298 24 Q322 20 334 36 Q344 20 358 26 Q354 46 336 52 Q330 84 292 92 Q250 106 150 106 Q14 106 14 70 Z" />
+          <path className="belly" d="M20 82 Q70 90 120 88" />
+          <circle className="eye" cx="46" cy="62" r="5" />
+        </g>
+        <text x="180" y="74">{children}</text>
       </svg>
     </button>
   );
