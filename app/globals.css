@@ -913,3 +913,115 @@ body:has(.still)::before {
   color: #06232c;
   border-color: #334f59;
 }
+
+/* ---------- things from the sea ---------- */
+.sea {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  transition: translate 0.25s, filter 0.25s;
+}
+
+.sea svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.sea text {
+  text-anchor: middle;
+  font-weight: 900;
+}
+
+.torpedo .hull { fill: #1a4d5c; stroke: #6fb3bb; stroke-width: 3; }
+.torpedo .fin { fill: #12394a; stroke: #6fb3bb; stroke-width: 3; stroke-linejoin: round; }
+.torpedo .blade { fill: #6fb3bb; }
+.torpedo .seam { fill: none; stroke: #6fb3bb; stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+.torpedo .shine,
+.bottle .shine { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0.25; }
+.torpedo .wake { fill: none; stroke: var(--mist); stroke-width: 2; opacity: 0; }
+.torpedo text { fill: var(--mist); font-size: 30px; letter-spacing: 4px; text-transform: uppercase; }
+
+.torpedo.armed:enabled .hull { fill: var(--flare); stroke: #ffb39c; }
+.torpedo.armed:enabled .fin { fill: var(--brass); stroke: #ffe3a0; }
+.torpedo.armed:enabled .blade { fill: var(--brass); }
+.torpedo.armed:enabled .seam { stroke: #5c1a08; }
+.torpedo.armed:enabled text { fill: #1d0903; }
+.torpedo.armed:enabled .wake { opacity: 1; animation: wake 0.9s linear infinite; }
+.torpedo.armed:enabled:hover { translate: 8px 0; filter: drop-shadow(0 0 12px rgb(255 92 57 / 0.7)); }
+.torpedo.armed:enabled:active { translate: 22px 0; }
+
+.bottle { margin-top: 0.5rem; }
+.bottle .glass { fill: rgb(125 240 205 / 0.16); stroke: var(--sonar); stroke-width: 3; stroke-linejoin: round; }
+.bottle .cork { fill: #c8935a; stroke: #7a5230; stroke-width: 2; }
+.bottle .paper { fill: #f5e9c8; }
+.bottle .curl { fill: none; stroke: #c9b583; stroke-width: 3; }
+.bottle text { fill: #3a2a0c; font-size: 17px; }
+.bottle:enabled:hover { translate: 0 -3px; rotate: -1.5deg; }
+.sea:disabled { filter: saturate(0.45) brightness(0.8); }
+
+@keyframes wake {
+  from { translate: 6px 0; }
+  to { translate: -18px 0; opacity: 0; }
+}
+
+/* practice targets and past hunts swim as little fish */
+.examples button {
+  position: relative;
+  margin-left: 14px;
+  padding: 6px 24px 6px 16px;
+  border-radius: 45% 55% 55% 45% / 50%;
+}
+
+.examples button::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: -14px;
+  width: 15px;
+  height: 60%;
+  background: #4f9aa3;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 35% 50%);
+}
+
+.examples button::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  background: var(--brass);
+  border-radius: 50%;
+}
+
+.examples button:enabled:hover { translate: 4px 0; }
+
+/* everything smaller is just words on a wave */
+.calm,
+.pick,
+.stop,
+.ghost,
+.welcome .ghost {
+  padding: 8px 6px 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-5 12 0t12 0' fill='none' stroke='%234fb8ad' stroke-width='2'/%3E%3C/svg%3E") repeat-x left bottom;
+  border: 0;
+  border-radius: 0;
+}
+
+.calm:hover,
+.pick:hover { background-color: rgb(125 240 205 / 0.14); }
+
+.calm[aria-pressed="true"] { color: var(--sonar); background-color: rgb(125 240 205 / 0.2); }
+
+.stop { padding-inline: 20px; }
+
+.welcome .save {
+  border-radius: 40% 8px 8px 40% / 50% 8px 8px 50%;
+  padding-left: 40px;
+}

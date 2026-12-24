@@ -5,6 +5,7 @@ import Loader from "./components/Loader";
 import Ocean from "./components/Ocean";
 import Puffer from "./components/Puffer";
 import Results, { headline } from "./components/Results";
+import { Bottle, Torpedo } from "./components/SeaButtons";
 import Unslopped from "./components/Unslopped";
 import Welcome from "./components/Welcome";
 import Wordmark from "./components/Wordmark";
@@ -288,23 +289,18 @@ export default function Home() {
               </label>
             )}
 
-            <button className={ready ? "fire armed" : "fire"} disabled={loading || !ready}>
+            <Torpedo armed={ready} disabled={loading || !ready}>
               {loading ? "Hunting..." : "Fire"}
-            </button>
+            </Torpedo>
             {loading && (
               <button type="button" className="stop" onClick={() => stopRef.current.abort()}>
                 Stop
               </button>
             )}
 
-            <button
-              type="button"
-              className="ghost unslop"
-              disabled={loading || slopping || !ready || isLink(text)}
-              onClick={unslop}
-            >
+            <Bottle disabled={loading || slopping || !ready || isLink(text)} onClick={unslop}>
               {slopping ? "Unslopping..." : "Unslop: say it plainly"}
-            </button>
+            </Bottle>
 
             {error && (
               <p className="error" role="alert">
